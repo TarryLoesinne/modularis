@@ -244,6 +244,27 @@ body.celular .grid2r{grid-template-columns:1fr}
 body.celular .ed2{grid-template-columns:1fr}
 body.celular .secao-cab .dica{display:none}
 body.celular #btnRemoto{display:none}
+/* Preparar casos no celular */
+body.celular.na-biblioteca{padding-bottom:0}
+body.celular.na-biblioteca .navcel{display:none}
+body.celular .biblioteca{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}
+body.celular .lista-casos{position:static}
+body.celular #editor{min-width:0}
+body.celular .barra-ed{position:static}
+body.celular .subabas button{flex:1;white-space:normal;line-height:1.2}
+body.celular .ed-item img{max-width:100%}
+body.celular .ed-item .cab,body.celular .ed-etapa .cab{flex-wrap:wrap}
+body.celular .ed-item .cab select{width:100%}
+body.celular .ed-item .cab input{flex:1 1 100%}
+body.celular .ed-item .cab button,body.celular .ed-etapa .cab button{flex:1}
+body.celular .ed-etapa .cab input{flex:1 1 calc(100% - 34px)}
+body.celular .ed-item .linha>div{flex:1 1 100%!important;width:100%!important}
+body.celular .ed-item .linha>label.chk{margin-top:4px!important}
+body.celular .grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.celular .grid3>:first-child{grid-column:1/-1}
+body.celular .dec-lin{grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-bottom:1px dashed var(--line)}
+body.celular .dec-lin>input{grid-column:1/-1}
+body.celular .mon-campos.lim{grid-template-columns:minmax(0,1fr)}
 body.celular .marca{font-size:15px}
 body.celular .topbar .esp{display:none}
 body.celular .secao-cab{flex-wrap:wrap}
@@ -1606,6 +1627,7 @@ function render(){
   $('#btnRemoto').onclick = abrirModalRemoto;
   Remoto.atualizar();
   atualizarStatus();
+  document.body.classList.toggle('na-biblioteca', S.aba === 'biblioteca');
   if (S.aba === 'controle') renderControle(); else renderBiblioteca();
 }
 function irPara(alvo){
