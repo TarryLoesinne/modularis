@@ -115,3 +115,8 @@ Detalhes:
 O instrutor envia os valores-alvo, a duração da transição e o horário de referência dos batimentos e respirações.
 Cada janela calcula as mesmas curvas a partir disso (mesmo relógio do computador), então projeção,
 janela do monitor, prévia e bip ficam no mesmo compasso.
+
+---
+
+## MedEval (versão web)
+App de avaliação de habilidades médicas, também disponível no navegador: https://tarryloesinne.github.io/modularis/medeval/ (código-fonte em `medeval-fonte/`).
